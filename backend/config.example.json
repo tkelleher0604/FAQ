@@ -1,0 +1,21 @@
+{
+  "ownerName": "Your Name",
+  "mode": "shadow",
+  "alwaysRedact": ["Client Name", "Colleague Name"],
+  "minScore": 0.25,
+  "maxSources": 3,
+  "port": 3000,
+  "provider": "stub",
+
+  "anthropic": {
+    "model": "model name from your Anthropic console",
+    "apiKeyEnv": "ANTHROPIC_API_KEY"
+  },
+
+  "azure-openai": {
+    "endpoint": "https://your-resource.openai.azure.com",
+    "deployment": "your deployment name",
+    "apiVersion": "2024-10-21",
+    "apiKeyEnv": "AZURE_OPENAI_API_KEY"
+  }
+}

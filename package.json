@@ -1,0 +1,11 @@
+{
+  "name": "faq",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Email FAQ assistant for Outlook: answers repeat questions from your own approved replies, with citations.",
+  "scripts": {
+    "start": "node backend/server.js",
+    "demo": "node backend/demo.js"
+  },
+  "engines": { "node": ">=18" }
+}
