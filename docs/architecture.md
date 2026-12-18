@@ -29,7 +29,7 @@ Three parts: an Outlook add-in, a small service, and a language model provider. 
 - *Search*: finds approved entries that match a question. The first version matches on words, which is enough for a library of a few hundred entries. Meaning-based (embedding) search can replace it behind the same function, still without a separate database.
 - *Reply drafting*: sends the question and matching entries to the model, checks the answer cites them, and adds the sources and the assistant label.
 
-**Model provider.** Called over HTTPS with an API key. The provider is a setting (`backend/llm.js`). For demos only, a `claude-code` setting runs the model through the presenter's own signed-in Claude Code with every tool turned off (`backend/claude.js`).
+**Model provider.** Called over HTTPS with an API key. The provider is a setting (`backend/llm.js`). For the web demo only (`demo/`), a `claude-code` setting runs the model through the presenter's own signed-in Claude Code with every tool turned off (`backend/claude.js`).
 
 **FAQ mailbox** (not built yet). A shared mailbox the service reads and sends from through Microsoft Graph. The app registration is limited to that one mailbox by an Exchange application access policy, so the service cannot open anyone's personal mail.
 

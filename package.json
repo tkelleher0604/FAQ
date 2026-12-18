@@ -5,7 +5,7 @@
   "description": "Email FAQ assistant for Outlook: answers repeat questions from your own approved replies, with citations.",
   "scripts": {
     "start": "node backend/server.js",
-    "demo": "node backend/demo.js"
+    "demo": "node demo/start.js"
   },
   "engines": { "node": ">=18" }
 }

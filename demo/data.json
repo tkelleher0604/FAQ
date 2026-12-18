@@ -1,0 +1,73 @@
+{
+  "owner": "Sam",
+  "alwaysRedact": ["Northwind"],
+  "library": [
+    {
+      "question": "Can I get a car home if I stay late? I was here until 10 last night.",
+      "answer": "Yes, if you're working past 9 pm a taxi or car service home is covered. Put the receipt in your regular expense report and note that it was a late night."
+    },
+    {
+      "question": "Who do I ask about getting a second monitor?",
+      "answer": "Request it through the IT portal under Equipment. It usually arrives within a week."
+    },
+    {
+      "question": "Do outside forms need to go to legal before I sign them?",
+      "answer": "Yes. Any form you sign for an outside party goes to legal first. Send it with the deadline in the subject line and allow two working days."
+    }
+  ],
+  "sent": [
+    {
+      "id": "s1",
+      "to": "Riley",
+      "subject": "RE: Vacation days",
+      "date": "Nov 14",
+      "question": "Hi Sam,\nDo unused vacation days carry over to next year?\nThanks,\nRiley",
+      "answer": "Hi Riley,\nYou can carry over up to five days. Anything above five is lost on January 1, so book the rest before the holidays.\nBest,\nSam"
+    },
+    {
+      "id": "s2",
+      "to": "Dana",
+      "subject": "RE: Room for the Northwind visit",
+      "date": "Nov 20",
+      "question": "Sam, how do I book a conference room for the Northwind clients coming in? Call me on 212-555-0199 if easier.",
+      "answer": "Book it on the Rooms page and add each guest's name so reception has badges ready. The large rooms on 12 need 48 hours' notice."
+    }
+  ],
+  "inbox": [
+    {
+      "id": "m1",
+      "from": "Priya",
+      "subject": "Cab home last night",
+      "date": "9:12 AM",
+      "body": "Hi Sam,\nI stayed until 10:30 for the filing last night. Can I put the cab ride home on expenses?\nThanks!\nPriya"
+    },
+    {
+      "id": "m2",
+      "from": "Jordan",
+      "subject": "Vendor NDA",
+      "date": "9:40 AM",
+      "body": "Hey Sam, the vendor sent over their NDA form. Do I need to send it to legal before I sign?\nJordan"
+    },
+    {
+      "id": "m3",
+      "from": "Lee",
+      "subject": "Rolling over vacation",
+      "date": "10:05 AM",
+      "body": "Quick one: how many vacation days can I roll over into next year?\nLee"
+    },
+    {
+      "id": "m4",
+      "from": "Morgan",
+      "subject": "Conference room for a client visit",
+      "date": "10:31 AM",
+      "body": "Hi Sam,\nI have clients coming in next Thursday. How do I get one of the big conference rooms?\nMorgan"
+    },
+    {
+      "id": "m5",
+      "from": "Casey",
+      "subject": "Team lunch",
+      "date": "11:02 AM",
+      "body": "Are we doing anything for the team lunch on Friday?\nCasey"
+    }
+  ]
+}

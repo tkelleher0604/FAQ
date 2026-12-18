@@ -27,6 +27,10 @@ Meet people where they already ask. The person who gets the questions (the owner
 - Narrow access: the add-in reads only the email the owner has open; the service reads only one dedicated mailbox, never anyone's inbox.
 - The model can run in our own Microsoft cloud tenant (Azure OpenAI). It sees only the question and a few approved, redacted answers, and it cannot send anything.
 
+## The demo
+
+A two-minute demo runs on a laptop: a pretend inbox with made-up emails, in front of the real redaction, library and drafting. No company systems or data are involved.
+
 ## The pilot
 
 One volunteer who answers a lot of repeat questions. Four weeks.
