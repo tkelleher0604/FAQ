@@ -9,11 +9,16 @@ const { Store } = require('./store');
 const { redact } = require('./redact');
 const { draftReply } = require('./draft');
 const { getModel } = require('./llm');
+const { findClaude } = require('./claude');
 
 const config = { ...defaults, ownerName: '[Owner]', alwaysRedact: ['Acme Holdings'] };
 const file = path.join(os.tmpdir(), `faq-demo-${Date.now()}.json`);
 const store = new Store(file);
-const model = getModel({ provider: 'stub' });
+// Uses your own signed-in Claude Code when it is installed; --offline, or no
+// Claude Code, falls back to the stub, which just quotes the closest answer.
+const useClaude = !process.argv.includes('--offline') && findClaude();
+const model = getModel({ provider: useClaude ? 'claude-code' : 'stub' });
+console.log(useClaude ? 'Model: your Claude Code.\n' : 'Model: offline stub (quotes the closest answer).\n');
 
 const samples = [
   {
@@ -41,9 +46,13 @@ const samples = [
 
   for (const question of ['Is a taxi home covered if I work late?', 'What is the dress code for the holiday party?']) {
     console.log(`3. New question: "${question}"\n`);
-    const result = await draftReply({ question, approved: store.list('approved'), model, config });
-    console.log(`Result: ${result.status}\n`);
-    console.log((result.body || result.note) + '\n');
+    try {
+      const result = await draftReply({ question, approved: store.list('approved'), model, config });
+      console.log(`Result: ${result.status}\n`);
+      console.log((result.body || result.note) + '\n');
+    } catch (err) {
+      console.log(`The model could not answer: ${err.message}\nTry again with: npm run demo -- --offline\n`);
+    }
   }
   fs.rmSync(file, { force: true });
 })();

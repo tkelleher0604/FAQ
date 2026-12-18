@@ -1,6 +1,7 @@
 // The language model, behind one function: draftAnswer({ question, sources, owner }).
-// The provider is a setting. The model only returns text; it has no tools
-// and cannot send anything.
+// The provider is a setting: an API (anthropic, azure-openai) for the real tool;
+// claude-code (the presenter's own signed-in Claude Code) or stub for demos.
+// The model only returns text; it has no tools and cannot send anything.
 
 function buildPrompt({ question, sources, owner }) {
   const system =
@@ -14,13 +15,16 @@ function buildPrompt({ question, sources, owner }) {
   const user =
     'Approved answers:\n\n' +
     sources.map((s) => `[${s.n}] Q: ${s.question}\nA: ${s.answer}`).join('\n\n') +
-    `\n\nNew question:\n${question}`;
+    `\n\nNew question:\n<<<\n${question}\n>>>`;
   return { system, user };
 }
 
 const providers = {
   // Offline stand-in so the flow can be tried with no account: quotes the closest answer.
   stub: async ({ sources }) => `${sources[0].answer} [1]`,
+
+  // Demo: the presenter's own Claude Code, with every tool off.
+  'claude-code': async (input, cfg) => require('./claude').ask(buildPrompt(input), cfg),
 
   anthropic: async (input, cfg) => {
     const { system, user } = buildPrompt(input);

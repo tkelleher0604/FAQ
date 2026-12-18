@@ -21,7 +21,7 @@ An email FAQ assistant for Outlook. Anyone at a company can set it up for the qu
 
 Early scaffold.
 
-Working: the add-in panel (Add to FAQ, Queue, Library, Try a question), redaction, the approved library (a JSON file), word-based search, reply drafting with citations, and three model settings (an offline stub, Anthropic API, Azure OpenAI).
+Working: the add-in panel (Add to FAQ, Queue, Library, Try a question), redaction, the approved library (a JSON file), word-based search, reply drafting with citations, and the model settings: Anthropic API or Azure OpenAI for the real tool, and your own Claude Code or an offline stub for demos.
 
 Not built yet: the FAQ mailbox connection (the Try a question tab stands in for it), meaning-based search, several owners on one service, central deployment.
 
@@ -29,7 +29,7 @@ Not built yet: the FAQ mailbox connection (the Try a question tab stands in for 
 
 Needs Node.js 18 or later. Works on Windows.
 
-1. **See the flow without Outlook:** `npm run demo`. It redacts and approves some sample answers, then drafts replies to two questions using the offline stub.
+1. **See the flow without Outlook:** `npm run demo`. It redacts and approves some sample answers, then drafts replies to two questions. If Claude Code is installed and signed in on your computer, the demo runs the model through it, so no API key or company system is involved. Otherwise, or with `npm run demo -- --offline`, a stub quotes the closest answer.
 2. **Run the service:** run `npx office-addin-dev-certs install` once (Outlook needs HTTPS, and this installs a local certificate), then `npm start`. The service runs at `https://localhost:3000`.
 3. **Load the add-in:** in Outlook, open Get Add-ins, then My add-ins, then Add a custom add-in from file, and pick `addin/manifest.xml`. If that option is missing, your organization has turned off sideloading and an admin needs to deploy it.
 4. **Use a real model (optional):** copy `backend/config.example.json` to `backend/config.json`, set `provider` and `model`, and put the API key in the environment variable named there.

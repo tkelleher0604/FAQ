@@ -7,6 +7,10 @@
   "port": 3000,
   "provider": "stub",
 
+  "claude-code": {
+    "model": ""
+  },
+
   "anthropic": {
     "model": "model name from your Anthropic console",
     "apiKeyEnv": "ANTHROPIC_API_KEY"

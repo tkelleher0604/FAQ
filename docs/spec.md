@@ -93,7 +93,7 @@ Redaction runs before the owner approves an entry. It removes email addresses, p
 
 ## 8. Language model
 
-The model is behind one small interface, so the provider is a setting. Likely choices are Azure OpenAI (runs in the company's own Microsoft cloud tenant) or the Anthropic API. The model receives only the incoming question and the few approved, redacted entries that matched. It has no tools and cannot send email; it only returns text.
+The model is behind one small interface, so the provider is a setting. Likely choices for the real tool are Azure OpenAI (runs in the company's own Microsoft cloud tenant) or the Anthropic API. For a demo, the same interface can run through the presenter's own signed-in Claude Code, so a demo needs no API key and touches no company system. The model receives only the incoming question and the few approved, redacted entries that matched. It has no tools and cannot send email; it only returns text.
 
 ## 9. Not in the first version
 
